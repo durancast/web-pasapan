@@ -3,7 +3,8 @@ media:
   output: /img/dishes
 
 settings:
-  content: true
+  content:
+    merge: true
 
 content:
   - name: carta
