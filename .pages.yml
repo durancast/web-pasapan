@@ -8,26 +8,28 @@ settings:
 
 content:
   - name: carta
-    label: "Carta y Menús"
+    label: "Carta de Platos"
     type: file
     path: src/data/menu.json
     format: json
     fields:
       - name: dishes
-        label: "Platos de la Carta"
+        label: "Listado de Platos"
         type: object
         list:
+          collapsed: true
           collapsible:
-            summary: "{fields.name.es} ({fields.price_weekday} € / {fields.price_weekend} €)"
+            summary: "[{fields.category} · {fields.section}] {fields.name.es} — {fields.price} €"
         fields:
           - name: id
-            label: "Identificador único (ej. cochinillo-asado)"
+            label: "ID único (ej. ensalada-salmon)"
             type: string
             required: true
 
           - name: category
-            label: "Categoría"
+            label: "Carta / Categoría"
             type: select
+            required: true
             options:
               values:
                 - name: general
@@ -40,6 +42,7 @@ content:
           - name: section
             label: "Sección"
             type: select
+            required: true
             options:
               values:
                 - name: entrantes
@@ -49,19 +52,24 @@ content:
                 - name: postres
                   label: "Postres"
 
-          - name: price_weekday
-            label: "Precio Martes a Viernes (€)"
-            type: number
-            required: true
-
-          - name: price_weekend
-            label: "Precio Sábado y Domingo (€)"
+          - name: price
+            label: "Precio (€)"
             type: number
             required: true
 
           - name: image
             label: "Imagen del plato"
             type: image
+
+          - name: veg
+            label: "Etiqueta Veggie / Vegano (solo si aplica)"
+            type: select
+            options:
+              values:
+                - name: veggie
+                  label: "Vegetariano"
+                - name: vegano
+                  label: "Vegano"
 
           - name: allergens
             label: "Alérgenos"
@@ -113,6 +121,46 @@ content:
 
           - name: description
             label: "Descripción"
+            type: object
+            fields:
+              - name: es
+                label: "Español"
+                type: string
+              - name: en
+                label: "Inglés"
+                type: string
+              - name: fr
+                label: "Francés"
+                type: string
+              - name: it
+                label: "Italiano"
+                type: string
+              - name: pt
+                label: "Portugués"
+                type: string
+
+          - name: note
+            label: "Nota aclaratoria (ej. Disponible opción sin gluten)"
+            type: object
+            fields:
+              - name: es
+                label: "Español"
+                type: string
+              - name: en
+                label: "Inglés"
+                type: string
+              - name: fr
+                label: "Francés"
+                type: string
+              - name: it
+                label: "Italiano"
+                type: string
+              - name: pt
+                label: "Portugués"
+                type: string
+
+          - name: badge
+            label: "Distintivo (ej. Recomendación del chef)"
             type: object
             fields:
               - name: es
