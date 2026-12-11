@@ -1,0 +1,131 @@
+media:
+  input: public/img/dishes
+  output: /img/dishes
+
+settings:
+  content: true
+
+content:
+  - name: carta
+    label: "Carta y Menús"
+    type: file
+    path: src/data/menu.json
+    format: json
+    fields:
+      - name: dishes
+        label: "Platos de la Carta"
+        type: object
+        list:
+          collapsible:
+            summary: "{fields.name.es} ({fields.price_weekday} € / {fields.price_weekend} €)"
+        fields:
+          - name: id
+            label: "Identificador único (ej. cochinillo-asado)"
+            type: string
+            required: true
+
+          - name: category
+            label: "Categoría"
+            type: select
+            options:
+              values:
+                - name: general
+                  label: "General"
+                - name: veggie
+                  label: "Veggie"
+                - name: sin-gluten
+                  label: "Sin Gluten"
+
+          - name: section
+            label: "Sección"
+            type: select
+            options:
+              values:
+                - name: entrantes
+                  label: "Entrantes"
+                - name: principales
+                  label: "Principales"
+                - name: postres
+                  label: "Postres"
+
+          - name: price_weekday
+            label: "Precio Martes a Viernes (€)"
+            type: number
+            required: true
+
+          - name: price_weekend
+            label: "Precio Sábado y Domingo (€)"
+            type: number
+            required: true
+
+          - name: image
+            label: "Imagen del plato"
+            type: image
+
+          - name: allergens
+            label: "Alérgenos"
+            type: select
+            options:
+              multiple: true
+              values:
+                - name: gluten
+                  label: "Gluten"
+                - name: huevo
+                  label: "Huevo"
+                - name: lacteos
+                  label: "Lácteos"
+                - name: pescado
+                  label: "Pescado"
+                - name: sesamo
+                  label: "Sésamo"
+                - name: soja
+                  label: "Soja"
+                - name: sulfitos
+                  label: "Sulfitos"
+                - name: moluscos
+                  label: "Moluscos"
+                - name: frutos-cascara
+                  label: "Frutos de cáscara"
+                - name: mostaza
+                  label: "Mostaza"
+
+          - name: name
+            label: "Nombre del Plato"
+            type: object
+            fields:
+              - name: es
+                label: "Español"
+                type: string
+                required: true
+              - name: en
+                label: "Inglés"
+                type: string
+              - name: fr
+                label: "Francés"
+                type: string
+              - name: it
+                label: "Italiano"
+                type: string
+              - name: pt
+                label: "Portugués"
+                type: string
+
+          - name: description
+            label: "Descripción"
+            type: object
+            fields:
+              - name: es
+                label: "Español"
+                type: string
+              - name: en
+                label: "Inglés"
+                type: string
+              - name: fr
+                label: "Francés"
+                type: string
+              - name: it
+                label: "Italiano"
+                type: string
+              - name: pt
+                label: "Portugués"
+                type: string
